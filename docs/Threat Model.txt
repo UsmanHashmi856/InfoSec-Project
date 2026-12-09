@@ -1,0 +1,108 @@
+# Threat Model – Secure Salary Aggregation Using MPC
+
+## 1. Introduction
+
+This project implements a Shamir Secret Sharing-based secure salary aggregation protocol for three participants. Its purpose is to calculate the combined salary and average salary without directly sharing individual salary values during the share-exchange process.
+
+The system uses Shamir Secret Sharing, Elliptic Curve Diffie-Hellman (ECDH), Elliptic Curve Digital Signature Algorithm (ECDSA), HKDF-SHA256, and AES-256-GCM.
+
+This threat model identifies the assets that need protection, possible threats, security mechanisms, assumptions, and limitations of the current implementation.
+
+## 2. Assets to Protect
+
+The following assets are important to the system:
+
+- **Individual salaries:** Private salary information provided by each participant.
+- **Secret shares:** Values generated from salaries using Shamir Secret Sharing.
+- **Private keys:** ECDH and ECDSA private keys used for key agreement and authentication.
+- **Shared encryption keys:** Keys derived through ECDH and HKDF for protecting exchanged shares.
+- **Encrypted packets:** Encrypted shares and their authentication information.
+- **Session information:** Random session identifiers used to distinguish calculation sessions.
+- **Final result:** The combined salary and average salary.
+
+## 3. Potential Threats and Countermeasures
+
+| Threat | Description | Countermeasure |
+|---|---|---|
+| Unauthorized access | An attacker attempts to access salary information or secret shares. | Shamir Secret Sharing and AES-GCM encryption. |
+| Data modification | An attacker modifies an encrypted share during exchange. | AES-GCM authentication detects modified ciphertext or authentication tags. |
+| Participant impersonation | An attacker attempts to use a modified exchange public key. | ECDSA signatures verify exchange public keys. |
+| Key interception | An attacker attempts to obtain encryption keys during key exchange. | ECDH with HKDF-SHA256 derives shared encryption keys. |
+| Replay or session mismatch | An attacker attempts to reuse a packet from another session. | Random session identifiers are checked and included in authenticated additional data. |
+| Invalid share submission | A participant or faulty input provides invalid share values or positions. | Input validation checks share positions, values, and counts. |
+| Duplicate share submission | The same sender attempts to submit a share more than once. | The protocol tracks received senders and rejects duplicate submissions. |
+
+## 4. Security Mechanisms
+
+### 4.1 Shamir Secret Sharing
+
+Each salary is divided into three shares using a polynomial over a finite field. All three shares are required to reconstruct the original secret.
+
+The protocol aggregates corresponding shares from the three participants before reconstructing the combined salary.
+
+### 4.2 ECDH and HKDF-SHA256
+
+ECDH using the P-256 elliptic curve allows participants to derive a common shared secret. HKDF-SHA256 derives a 256-bit encryption key from that shared secret.
+
+### 4.3 ECDSA Authentication
+
+ECDSA signatures are used to verify participant exchange public keys and detect modifications to signed exchange-key messages.
+
+### 4.4 AES-256-GCM
+
+AES-GCM encrypts the secret shares and provides authentication. It protects the confidentiality and integrity of encrypted share packets.
+
+### 4.5 Session Identification
+
+A random session identifier is generated for each calculation. It is checked during packet processing and included in the authenticated additional data.
+
+## 5. Threat Model Assumptions
+
+The current implementation makes the following assumptions:
+
+- The cryptographic operations are performed using the PyCryptodome library.
+- The underlying random number generation provided by the cryptographic library is secure.
+- Participants follow the protocol correctly.
+- The cryptographic private keys are not exposed to unauthorized parties.
+- The signing public keys are trusted for the purpose of the local demonstration.
+- The current implementation simulates three logical participants inside one Python process.
+
+The current system does not implement an independent trust infrastructure for distributing and verifying participant identity keys.
+
+## 6. Security Guarantees
+
+The current implementation demonstrates the following protections:
+
+- Individual salaries are split into secret shares using Shamir Secret Sharing.
+- Corresponding shares can be aggregated without first reconstructing each individual salary.
+- AES-GCM protects the confidentiality and integrity of exchanged share packets.
+- ECDH and HKDF-SHA256 establish shared encryption keys.
+- ECDSA signatures provide verification of exchange public keys.
+- Invalid, modified, or mismatched packets are rejected.
+- Duplicate share submissions are rejected within the current protocol session.
+
+## 7. Limitations
+
+The current project is a local simulation rather than a fully distributed MPC deployment.
+
+All three salaries are provided to a single Python process, which simulates the three participants and performs the complete protocol.
+
+The implementation does not currently provide:
+
+- Communication between three independently operated computers.
+- Protection against a compromised central process that can access all original salaries.
+- Persistent participant identity and public-key management.
+- Key revocation and long-term key storage.
+- Persistent replay protection across application restarts.
+- Protection against denial-of-service attacks or all side-channel attacks.
+- Security against malicious participants who deliberately deviate from the protocol.
+
+The current protocol should therefore be considered a demonstration of the cryptographic workflow, not a fully deployed distributed system with independent participant privacy guarantees.
+
+## 8. Conclusion
+
+The project combines Shamir Secret Sharing, ECDH, ECDSA, HKDF-SHA256, and AES-256-GCM to demonstrate secure salary aggregation.
+
+The implementation provides important cryptographic protections and includes tests for normal operations, invalid inputs, signature verification failures, and encrypted packet tampering.
+
+However, independent participant execution, trusted identity management, and additional security protections would be required before deploying the system as a real-world distributed MPC service.
