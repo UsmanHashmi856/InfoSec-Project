@@ -102,11 +102,7 @@ This implementation is useful for demonstrating the basic concepts of Shamir Sec
 
 **Run locally:**
 
-bash
-
-```bash
 streamlit run app.py
-```
 
 The application normally becomes available at:
 
@@ -255,18 +251,12 @@ This architecture is intended for educational demonstration and comparison, not 
 
 bash
 
-```bash
-git clone https://github.com/YOUR_USERNAME/secure-salary-mpc.git
+git clone https://github.com/UsmanHashmi856/secure-salary-mpc.git
 cd secure-salary-mpc
-```
 
 ### 2\. Create a Virtual Environment
 
-bash
-
-```bash
 python -m venv .venv
-```
 
 Activate the environment.
 
@@ -274,25 +264,16 @@ Activate the environment.
 
 powershell
 
-```powershell
 .venv\Scripts\Activate.ps1
-```
 
 **Linux / macOS:**
 
-bash
-
-```bash
 source .venv/bin/activate
-```
 
 ### 3\. Install Dependencies
 
-bash
 
-```bash
 python -m pip install -r requirements.txt
-```
 
 ## Running the Distributed Implementation
 
@@ -317,23 +298,11 @@ For a local demonstration, the three nodes can run on ports 8001, 8002, and 8003
 
 Example:
 
-bash
-
-```bash
 uvicorn distributed_node:app --port 8001
-```
 
-bash
-
-```bash
 uvicorn distributed_node:app --port 8002
-```
 
-bash
-
-```bash
 uvicorn distributed_node:app --port 8003
-```
 
 Each participant submits their salary through `distributed_client.py` using their assigned participant ID and node URL.
 
@@ -347,11 +316,7 @@ Refer to the distributed setup documentation for the exact commands and environm
 
 To run the earlier centralized application:
 
-bash
-
-```bash
 streamlit run app.py
-```
 
 Open:
 
@@ -365,11 +330,8 @@ It is included as an educational demonstration of the original implementation.
 
 The original centralized FastAPI application can be started with:
 
-bash
 
-```bash
 uvicorn api:app --reload
-```
 
 Open the interactive API documentation:
 
@@ -389,11 +351,7 @@ This API is separate from the distributed participant services.
 
 Run the security demonstrations:
 
-bash
-
-```bash
 python attacks/demo_attacks.py
-```
 
 The demonstrations include:
 
@@ -407,11 +365,7 @@ These demonstrations cover selected functional security cases and are not a comp
 
 Run the test suite:
 
-bash
-
-```bash
 pytest -q
-```
 
 Recorded test result:
 
@@ -427,11 +381,7 @@ The test suite includes:
 
 Run:
 
-bash
-
-```bash
 python benchmark.py --iterations 25
-```
 
 Recorded benchmark results:
 
