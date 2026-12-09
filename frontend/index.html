@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="description" content="Employee compensation submission portal.">
+  <title>Compensation Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>Northstar <small>PEOPLE SERVICES</small></span></a>
+    <div class="top-right"><span class="secure-indicator"><i></i> Secure submission</span><span class="avatar-user">E</span></div>
+  </header>
+
+  <main class="page">
+    <div class="welcome-row">
+      <div><div class="eyebrow">EMPLOYEE SERVICES <span>/</span> COMPENSATION</div><h1>Salary submission</h1><p class="welcome-copy">Submit your salary information for the current compensation review.</p></div>
+      <div class="review-chip"><span class="review-dot"></span><span><b>Compensation review</b><small>Submission portal</small></span></div>
+    </div>
+
+    <section class="overview">
+      <div class="overview-title"><div><span class="eyebrow">SUBMISSION OVERVIEW</span><h2>Review status</h2></div><span class="period">CURRENT SESSION</span></div>
+      <div class="overview-grid">
+        <div class="overview-item"><span class="metric-icon blue">◎</span><div><small>Network</small><strong id="network-summary">Checking status</strong></div></div>
+        <div class="overview-item"><span class="metric-icon green">✓</span><div><small>Your submission</small><strong id="submission-summary">Not submitted</strong></div></div>
+        <div class="overview-item"><span class="metric-icon violet">⌁</span><div><small>Participants received</small><strong id="progress-count">0 / 3</strong></div></div>
+      </div>
+      <div class="progress-track"><div id="progress-fill"></div></div>
+    </section>
+
+    <div class="content-grid">
+      <section class="form-card">
+        <div class="card-heading"><div><span class="eyebrow">01 / YOUR DETAILS</span><h2>Submit your information</h2><p>Complete the fields below to send your submission.</p></div><span class="required-note">* Required</span></div>
+        <div class="field-block"><label for="session-id">REVIEW SESSION ID <em>*</em></label><div class="session-input"><input id="session-id" maxlength="80" spellcheck="false" aria-label="Review session ID"><button id="copy-session" class="icon-button" title="Copy session ID" aria-label="Copy session ID">Copy</button></div><small>Use the session ID provided by your HR or project administrator.</small></div>
+        <div class="field-block employee-field"><label for="participant-select">PARTICIPANT ID <em>*</em></label><select id="participant-select" class="employee-select"><option value="1">Participant 01</option><option value="2">Participant 02</option><option value="3">Participant 03</option></select></div>
+        <div class="field-block salary-field"><label for="salary">ANNUAL SALARY <em>*</em></label><div class="salary-input"><span>$</span><input id="salary" type="number" min="0" step="1" inputmode="numeric" placeholder="Enter amount"></div><small>Enter the amount in whole dollars.</small></div>
+        <div class="form-actions"><button class="primary-button" id="submit-salary">Submit securely <span>→</span></button><span class="form-hint">Your entry is sent to your assigned participant node.</span></div>
+        <div class="submit-message" id="submit-message" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="status-card">
+          <div class="side-heading"><div><span class="eyebrow">SYSTEM STATUS</span><h3>Submission services</h3></div><button class="refresh-button" id="refresh-status" aria-label="Refresh service status">↻</button></div>
+          <div class="service-row" id="node-status-1"><span class="service-icon">01</span><span class="service-name">Participant service 01</span><b>Checking</b><i></i></div>
+          <div class="service-row" id="node-status-2"><span class="service-icon">02</span><span class="service-name">Participant service 02</span><b>Checking</b><i></i></div>
+          <div class="service-row" id="node-status-3"><span class="service-icon">03</span><span class="service-name">Participant service 03</span><b>Checking</b><i></i></div>
+          <p class="status-foot">Service availability updates automatically.</p>
+        </section>
+        <section class="privacy-card"><span class="privacy-symbol">⌑</span><h3>Your information is protected</h3><p>Salary values are split into encrypted shares for processing. The dashboard displays the combined result, not individual submissions.</p><div class="privacy-rule"></div><span class="privacy-label">SECURE MULTI-PARTY COMPUTATION</span></section>
+      </aside>
+    </div>
+
+    <section class="result-card">
+      <div class="result-heading"><div><span class="eyebrow">02 / REVIEW SUMMARY</span><h2>Submission progress</h2><p>Once all participants have submitted, the combined result will be available.</p></div><span class="result-count" id="progress-count-label">0 of 3</span></div>
+      <div class="result-area" id="result-area"><div class="result-lock">⌑</div><div><strong>Awaiting completed submissions</strong><p>The combined result will appear here when the session is complete.</p></div></div>
+      <div class="result-actions"><button class="secondary-button" id="calculate-result">Refresh review summary</button><p class="result-message" id="result-message" role="status" aria-live="polite"></p></div>
+    </section>
+
+    <footer><span>Northstar People Services <b>·</b> Compensation Portal</span><span>For authorised employee use</span><a href="https://github.com/Asif86652/secure-salary-mpc" target="_blank" rel="noreferrer">System information ↗</a></footer>
+    <p class="disclaimer">Demonstration environment. Do not enter real confidential employee information.</p>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
